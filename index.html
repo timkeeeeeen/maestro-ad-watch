@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maestro Ad Watch | Compare LinkedIn and Meta ads</title>
+<meta name="description" content="See which ads appeared in a company's newest LinkedIn or Meta results since your last check. Compare snapshots and save a CSV.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="https://maestrogtm.com/" class="wordmark">Maestro</a><span>Ad Watch</span><a class="source" href="https://github.com/timkeeeeeen/maestro-ad-watch">GitHub ↗</a></header>
+<main>
+<section class="intro">
+<p class="eyebrow">CREATIVE RESEARCH</p>
+<h1>Which ads changed?</h1>
+<p>Look up a company’s latest ads. Save a snapshot today, then compare it with next week’s results.</p>
+</section>
+<form id="search">
+<label>Advertiser<input id="brand" value="HubSpot" maxlength="180" required></label>
+<label>Platform<select id="platform"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
+<label>Sample<select id="limit"><option value="10">10 ads</option><option value="25">25 ads</option><option value="50">50 ads</option></select></label>
+<button id="submit">Find ads</button>
+</form>
+<div id="compare"><label for="file">Have an earlier snapshot?</label><input type="file" accept=".json,application/json" id="file"><button class="subtle" id="reset" hidden>Remove</button></div>
+<p id="message" role="status">Use the advertiser name shown in the <a href="https://maestrogtm.com/b2b-ad-library/">Maestro B2B Ad Library</a>. Your file stays on this device.</p>
+<section id="results" hidden>
+<div class="actions"><h2 id="count"></h2><button class="subtle" id="save">Save snapshot</button><button class="subtle" id="csv">Export CSV</button></div>
+<ul id="list"></ul>
+</section>
+<footer>Each result represents an ad ID. A missing ad may have fallen outside the sample. Observed dates can’t tell you whether an ad generated sales.</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

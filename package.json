@@ -1,0 +1,15 @@
+{
+  "name": "@maestrogtm/ad-watch",
+  "version": "0.1.0",
+  "description": "Compare two samples of LinkedIn or Meta ads for the same advertiser and export the changes to CSV.",
+  "author": "Maestro",
+  "homepage": "https://maestrogtm.com/b2b-ad-library/",
+  "repository": {"type": "git", "url": "git+https://github.com/timkeeeeeen/maestro-ad-watch.git"},
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "bin": {"maestro-ad-watch": "./cli.js"},
+  "exports": "./watch.js",
+  "scripts": {"test": "node --test test.js"},
+  "files": ["cli.js", "watch.js", "test.js"],
+  "license": "UNLICENSED"
+}

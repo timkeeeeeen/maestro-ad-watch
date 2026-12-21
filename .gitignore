@@ -1,0 +1,6 @@
+*.json
+!package.json
+*.csv
+*.tgz
+node_modules/
+.DS_Store
