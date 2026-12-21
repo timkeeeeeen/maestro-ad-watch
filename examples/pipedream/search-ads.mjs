@@ -1,7 +1,18 @@
 import { axios, ConfigurationError } from "@pipedream/platform";
 
-// Standalone Node.js workflow step. No connected account or API key required.
-export default defineComponent({
+// Candidate for Connect. Public endpoint, no connected account required.
+export default {
+  key: "maestro_ad_library-search-ads",
+  name: "Search Ads",
+  version: "0.0.1",
+  type: "action",
+  ai: "optimized",
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
+  description: "Find public LinkedIn and Meta ad examples by advertiser or keyword. Returns ad IDs and record links. [API guide](https://library.maestrogtm.com/agent-guide.md)",
   props: {
     keyword: {
       type: "string", label: "Keyword", optional: true,
@@ -44,9 +55,15 @@ export default defineComponent({
     if (!Array.isArray(page?.items)) throw new Error("Expected an array of ads.");
     const items = page.items.map(({ id, advertiser, platform, headline, format, url }) => {
       if (id == null || !url) throw new Error("An ad is missing its ID or URL.");
-      return { id: String(id), advertiser, platform, headline, format, url };
+      const key = String(id);
+      if (!/^[A-Za-z0-9_-]+$/.test(key)) throw new Error("Invalid ad ID.");
+      const direct = "https://maestrogtm.com/b2b-ad-library/ad/" + key;
+      if (url !== "https://library.maestrogtm.com/ad/" + key && url !== direct) {
+        throw new Error("Unexpected ad URL.");
+      }
+      return { id: key, advertiser, platform, headline, format, url: direct };
     });
     $.export("$summary", "Returned " + items.length + (items.length === 1 ? " ad." : " ads."));
     return { items, total: page.total, next_offset: page.next_offset ?? null };
   },
-});
+};
