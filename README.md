@@ -4,6 +4,8 @@ Compare two samples of LinkedIn or Meta ads from the same company. Get the headl
 
 [Open Ad Watch in your browser](https://timkeeeeeen.github.io/maestro-ad-watch/) or use the command line below. Neither requires an API key.
 
+[Test the Chrome extension preview](https://timkeeeeeen.github.io/maestro-ad-watch/chrome-preview/) to save your last two samples locally and compare them without importing files.
+
 ## Check what changed this week
 
 1. Search for an advertiser and save the results as a JSON file.

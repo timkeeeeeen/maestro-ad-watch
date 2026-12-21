@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Maestro Ad Watch",
+  "version": "0.1.0",
+  "description": "Compare two samples of LinkedIn or Meta ads for one advertiser, open the ads and export the changes to CSV.",
+  "homepage_url": "https://timkeeeeeen.github.io/maestro-ad-watch/chrome-preview/",
+  "icons": {"16":"icon-16.png","32":"icon-32.png","48":"icon-48.png","128":"icon-128.png"},
+  "permissions": ["storage"],
+  "action": {"default_title":"Open Maestro Ad Watch"},
+  "background": {"service_worker":"open.js"},
+  "content_security_policy": {
+    "extension_pages":"default-src 'self'; connect-src https://library.maestrogtm.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

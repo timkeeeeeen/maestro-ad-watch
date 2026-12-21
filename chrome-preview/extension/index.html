@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maestro Ad Watch</title>
+<link rel="icon" href="icon-32.png"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script></head><body>
+<header><nav><strong><img src="icon-32.png" width="28" height="28" alt=""> Maestro <span>Ad Watch</span></strong>
+<a href="https://maestrogtm.com/b2b-ad-library/advertisers/" target="_blank" rel="noreferrer">Find an advertiser ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Ad research &nbsp; / &nbsp; LinkedIn &amp; Meta</div>
+<h1>What changed in the latest ads?</h1>
+<p>Save a sample of up to 10 ads. Check again later to see which ads entered or left the sample.</p>
+<form>
+<label>Advertiser<input id="name" maxlength="180" required autocomplete="off" placeholder="e.g. HubSpot"></label>
+<label>Platform<select id="platform"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
+<button id="search">Check ads →</button>
+</form>
+</section>
+<div class="workspace">
+<aside>
+<h2>Saved samples</h2>
+<div id="saved"></div>
+<p>Saved only in this browser. Choose a sample to review it or check for changes.</p>
+<button class="text" id="clear" hidden>Clear saved samples</button>
+</aside>
+<section id="results">
+<div role="status" id="notice"></div>
+<div id="report" hidden>
+<div class="bar"><h2 id="title"></h2><button id="export">Export CSV ↓</button></div>
+<p id="date"></p>
+<div id="stats"></div>
+<p id="caveat">An ad leaving this sample doesn’t mean the advertiser stopped running it.</p>
+<div id="rows"></div>
+</div>
+</section>
+</div>
+<footer>Checking ads sends the advertiser and platform to the <a href="https://maestrogtm.com/b2b-ad-library/" target="_blank" rel="noreferrer">Maestro B2B Ad Library</a>. <a href="https://timkeeeeeen.github.io/maestro-ad-watch/chrome-preview/privacy.html" target="_blank" rel="noreferrer">Privacy</a></footer>
+</main>
+</body></html>

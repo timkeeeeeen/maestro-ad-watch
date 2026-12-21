@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare ad samples in Chrome | Maestro Ad Watch</title>
+<meta name="description" content="Save a sample of LinkedIn or Meta ads locally, compare it with a later check and export the changes.">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="guide.css"></head>
+<body>
+<header><a class="wordmark" href="../">Ad Watch</a><a href="privacy.html">Extension privacy</a></header>
+<main>
+<p class="eyebrow">CHROME EXTENSION · DEVELOPER PREVIEW</p>
+<h1>See which ads changed since your last check.</h1>
+<p>Pick a company and a platform. Ad Watch saves up to ten of its newest ads in this browser. When you check again, it compares the ad IDs and shows what changed.</p>
+<p>For a side-by-side look at two companies, use <a href="https://maestrogtm.com/ad-watch/">Ad Watch Compare</a> in your browser.</p>
+<section><h2>Test the extension</h2>
+<p>This preview is for local testing in a browser that supports unpacked extensions. It hasn’t been reviewed by the Chrome Web Store. The <a href="../">browser tool</a> works without installing anything.</p>
+<ol>
+<li>Review the <a href="https://github.com/timkeeeeeen/maestro-ad-watch/tree/main/chrome-preview/extension">extension source</a> and download the <a href="https://github.com/timkeeeeeen/maestro-ad-watch/releases/tag/chrome-preview-v0.1.0">preview ZIP and checksum</a>. Extract the ZIP to a folder.</li>
+<li>In a test profile, open <code>chrome://extensions</code>, enable Developer mode and choose <strong>Load unpacked</strong>. Select the folder containing <code>manifest.json</code>.</li>
+<li>Open Maestro Ad Watch from the extensions menu. Enter <strong>HubSpot</strong>, choose <strong>LinkedIn</strong> and click <strong>Check ads</strong>. For other companies, copy the exact name from the <a href="https://maestrogtm.com/b2b-ad-library/advertisers/">advertiser directory</a>.</li>
+<li>Later, open the saved sample and check again. Choose <strong>Export CSV</strong> to keep a copy before the next check.</li>
+</ol></section>
+<section><h2>Read the comparison</h2>
+<p><strong>Entered</strong> means the ID appears only in the newer sample. <strong>In both</strong> means the ID appears in each. <strong>Left</strong> means the ID dropped out of the latest sample. A new ad can push an older one out of the ten even if both are still running.</p>
+<p>Open a row to read the ad in the <a href="https://maestrogtm.com/b2b-ad-library/">Maestro B2B Ad Library</a>. When importing a CSV, set the ID column to text so your spreadsheet preserves long numbers.</p></section>
+<section><h2>Remove the preview</h2>
+<p>Choose <strong>Clear saved samples</strong> to delete the saved comparisons. To uninstall, open <code>chrome://extensions</code> and select <strong>Remove</strong> under Maestro Ad Watch. Delete any CSV downloads separately.</p></section>
+<footer><a href="../support.html">Get support</a> · <a href="privacy.html">How the extension handles data</a></footer>
+</main></body></html>
