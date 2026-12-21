@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import LinkedIn and Meta ads into Excel or Power BI | Maestro</title>
+<meta name="description" content="Build a Power Query for one advertiser. Refresh a sample of LinkedIn or Meta ads in Excel or Power BI and open each original ad.">
+<link rel="icon" href="../icon-32.png"><link rel="stylesheet" href="../style.css">
+<style>
+form{gap:20px} .actions button:last-child{background:#e2f3ec}
+#state{color:#daffed;font-size:14px;margin:0}
+textarea{font:13px/1.6 ui-monospace,monospace;color:#143e34;background:white;resize:vertical;padding:14px;border-radius:8px;width:100%;border:1px solid #aac1b7}
+li{padding-left:4px;margin-bottom:10px}ol{padding-left:24px}
+details{margin-block:20px}summary{cursor:pointer;font-weight:650;padding-bottom:9px}
+.hint{line-height:1.55}footer{padding-top:16px;border-top:1px solid #cedbd5}
+</style>
+</head>
+<body>
+<header><a href="../../">Maestro</a><span><a href="../">Ad research worksheet</a></span></header>
+<main>
+<div class="eyebrow">Excel &amp; Power BI</div>
+<h1>Refresh your ad research</h1>
+<p>Pick a company and a platform. Copy the query into your spreadsheet once, then refresh it to see the latest ads Maestro has found.</p>
+<form id="builder">
+<div class="pair">
+<label>Advertiser<input id="brand" maxlength="120" required value="HubSpot" autocomplete="off" spellcheck="false"></label>
+<label>Platform<select id="network"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
+</div>
+<div class="pair actions">
+<button type="submit" disabled>Copy query</button>
+<button id="download" type="button" disabled>Download .pq file</button>
+</div>
+<p id="state" role="status" aria-live="polite">Loading the query template…</p>
+</form>
+<p class="hint">Use a name from the <a href="https://maestrogtm.com/b2b-ad-library/advertisers/">advertiser directory</a>. This page builds the query on your device. Running it in Excel or Power BI sends the name and search settings to Maestro.</p>
+<details id="preview"><summary>Review the Power Query code</summary><textarea aria-label="Power Query code" rows="11" spellcheck="false" readonly></textarea></details>
+<section class="explain">
+<h2>Import up to four ads</h2>
+<ol>
+<li>In Excel or Power BI Desktop, open a blank query. In Power Query, open <strong>Advanced Editor</strong> and replace the contents with the copied code.</li>
+<li>Select <strong>Done</strong>. If asked how to connect to library.maestrogtm.com, choose <strong>Anonymous</strong>. Load the table.</li>
+<li>Open a URL in the last column to see the creative in the <a href="https://maestrogtm.com/b2b-ad-library/">Maestro B2B Ad Library</a>. Save a copy of the rows before you refresh if you want to compare two dates.</li>
+</ol>
+<p>The query asks for two pages of two ads. It removes repeated ad IDs. A small sample can show you a new headline or format. It can’t tell you which ad got the most leads.</p>
+<p class="hint">We checked the syntax with Microsoft’s parser and tested the API separately. We haven’t run the import in Excel or Power BI yet. For a one-time export with space for notes, <a href="../">download a workbook instead</a>.</p>
+</section>
+<footer><a href="https://library.maestrogtm.com/agent-guide.md">API reference</a> · <a href="../../support.html">Get help</a></footer>
+</main>
+<script type="module" src="query.mjs"></script>
+</body></html>
