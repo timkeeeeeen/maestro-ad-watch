@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a workbook of LinkedIn or Meta ads for one or two advertisers. Compare headlines and formats, take notes and open the original ad records.">
+<title>Ad research worksheet | Maestro Ad Watch</title>
+<link rel="icon" href="icon-32.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="../" target="_blank" rel="noopener">Maestro</a><span>Ad Watch</span></header>
+<main>
+<div class="eyebrow">Campaign research</div>
+<h1>Ad research worksheet</h1>
+<p>Compare the latest ads from two companies. Get an editable workbook with headlines, formats and a link to each ad.</p>
+<form id="query">
+<div class="pair">
+<label>Advertiser<input name="first" maxlength="180" required value="HubSpot" autocomplete="off" spellcheck="false"></label>
+<label>Compare with <span>(optional)</span><input name="second" maxlength="180" value="Salesforce" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="pair">
+<label>Platform<select name="platform"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
+<label>Ads per company<select name="limit"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+</div>
+<button type="submit">Preview ads</button>
+</form>
+<p class="hint">Use exact names from the <a href="https://maestrogtm.com/b2b-ad-library/advertisers/" target="_blank" rel="noopener">advertiser directory</a>. Clear the second name to research one company.</p>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="results" hidden>
+<div id="stats"></div>
+<button id="save" type="button">Download workbook (.xlsx)</button>
+<p class="hint" id="filehint">The Ads sheet has room for notes. The Formats sheet counts each format in your sample.</p>
+<div id="examples"></div>
+</section>
+<section class="explain">
+<h2>How to read the sample</h2>
+<p>Each row represents one ad ID. A company may run several versions of the same creative. The dates show when Maestro saw the ad. They don’t tell you how much the advertiser spent or which ad performed best.</p>
+<p>Search sends the names, platform and sample size to the <a href="https://maestrogtm.com/b2b-ad-library/" target="_blank" rel="noopener">Maestro B2B Ad Library</a>. The workbook is built on this device.</p>
+</section>
+<footer><a target="_blank" rel="noopener" href="../support.html">Get help</a> · <a target="_blank" rel="noopener" href="https://maestrogtm.com/privacy/">Privacy</a></footer>
+</main>
+<script type="module" src="page.mjs"></script>
+</body></html>

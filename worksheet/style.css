@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{color:#112f28;background:#f7f8f3;margin:0 auto;max-width:830px;padding:0 clamp(16px,5vw,44px) 32px;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{display:flex;gap:15px;align-items:center;border-bottom:1px solid #cfdbd4;padding:19px 0;font-size:15px;margin-bottom:36px}
+header a{font-weight:780;font-size:24px;text-decoration:none;letter-spacing:-.04em;color:#112f28}
+a{color:#075e4a;text-underline-offset:3px}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:750;text-transform:uppercase;color:#176550}
+h1{font:normal clamp(33px,6.5vw,58px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+h2{font-size:20px;line-height:1.2;margin:0 0 10px}
+p{color:#37564f;margin:12px 0 20px}
+form{background:#143e34;color:white;border-radius:16px;padding:clamp(15px,4vw,27px);display:grid;gap:15px}
+.pair,#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+label{display:block;min-width:0;font-weight:625;font-size:14px}
+label span{font-weight:400;color:#d3e4dc}
+input,select,button{font:inherit;min-width:0;width:100%;display:block;border:0;border-radius:8px;color:#102e26;min-height:46px;padding:9px 12px}
+input,select{margin-top:6px;font-weight:400;background:#fff;font-size:16px}
+button{background:#6bf0bc;font-weight:730;cursor:pointer}
+button:hover{background:#a0f5cf}
+button:disabled{opacity:.7;cursor:wait}
+:focus-visible{outline:3px solid #3367e5;outline-offset:2px}
+form :focus-visible{outline-color:#f4d982}
+.hint,footer{font-size:14px}
+#notice:empty{display:none}
+#notice{font-weight:600}
+#stats{margin-bottom:16px}
+#stats section{background:#e1eee6;padding:17px;border-radius:11px;line-height:1.5}
+#stats span{display:block;color:#346255;font-size:14px}
+#save{background:#12684e;color:white}
+#save:hover{background:#0a503e}
+#examples a{display:block;padding:12px 0;border-top:1px solid #d3ddd6;text-decoration:none;font-size:16px}
+#examples a:hover{text-decoration:underline}
+#examples span{display:block;font-size:13px;color:#52635a;margin-bottom:3px}
+.explain{margin-top:25px;padding-top:20px;border-top:1px solid #cedbd5}
+@media(max-width:520px){.pair,#stats{grid-template-columns:1fr;gap:10px}header{padding:10px 0;margin-bottom:17px}header a{font-size:21px}form{gap:12px}body{font-size:15px}p{margin:9px 0 14px}}
