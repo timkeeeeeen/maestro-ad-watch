@@ -1,15 +1,39 @@
-# Track an advertiser’s LinkedIn or Meta ads in Pipedream
+# Search ads with the Pipedream SDK
 
-Use a scheduled Node.js step to collect the latest ads from the [Maestro B2B Ad Library](https://maestrogtm.com/b2b-ad-library/). The search is public. You can run this example without a Maestro account or API key.
+[Pipedream retired Workflows on December 17, 2026](https://pipedream.com/docs/workflows.md). Connect remains available. The [Maestro Ad Library integration request](https://github.com/PipedreamHQ/pipedream/issues/22956) is open. This example runs locally while that request is under review.
 
-1. Add a weekly Schedule trigger to a Pipedream workflow.
-2. Add a **Run Node.js code** step. Copy the contents of [search-ads.mjs](./search-ads.mjs) into the editor.
-3. Set **Advertiser** to `HubSpot`, **Platform** to LinkedIn and **Results per page** to 10. Leave **Keyword** blank. Run a test.
-4. Open a URL from the returned `items`. Each row includes the ad ID, advertiser, platform, headline, format and URL. Some ads have no headline.
-5. To track new ads in a sheet, look up each row by platform and ad ID. Append a row only if the pair is new. Store IDs as text. Treat headlines and advertiser names as external text and write them as plain values so the sheet won’t run them as formulas.
+## Try a single search
 
-To search across advertisers, clear **Advertiser** and use a phrase like `invoice` in **Keyword**. Try the same search on Meta to compare offers across platforms.
+Use the [Maestro B2B Ad Library](https://maestrogtm.com/b2b-ad-library/) without an account or API key.
 
-The step requests the newest results first. For another page, pass `next_offset` to **Offset** and keep the same filters. Stop at `null`. New ads can move older records between pages, so keep the ID check. An ad dropping out of the latest results doesn’t tell you whether the advertiser stopped running it.
+```sh
+curl -fsS 'https://library.maestrogtm.com/api/v1/search?q=invoice&limit=1'
+```
 
-This example uses the [public search API](https://library.maestrogtm.com/agent-guide.md). We tested its code in Node.js with the Pipedream SDK and live search results. Pipedream’s hosted editor and app registry integration remain untested.
+## Run the component code locally
+
+From the root of an Ad Watch checkout, use Node.js 20 or newer. The install below places the SDK in a temporary directory and leaves the checkout unchanged.
+
+```sh
+work=$(mktemp -d) || exit 1
+cp examples/pipedream/search-ads.mjs "$work/"
+(
+  cd "$work" || exit 1
+  npm install --no-save --ignore-scripts --no-fund --no-audit @pipedream/platform@3.4.0 || exit 1
+  node --input-type=module <<'JS'
+globalThis.defineComponent = definition => definition
+const { default: step } = await import('./search-ads.mjs')
+const filters = { advertiser: 'HubSpot', platform: 'linkedin', limit: 2, offset: 0 }
+const result = await step.run.call(filters, { $: { export() {} } })
+console.log(JSON.stringify(result, null, 2))
+JS
+)
+```
+
+This test uses the SDK for a live HTTPS request. The small local harness returns the component definition and ignores the Pipedream summary. It doesn't test hosted execution or Connect authentication.
+
+For a keyword search, replace `advertiser: 'HubSpot'` with `keyword: 'invoice'`. Choose `linkedin` or `meta`. For another page, pass the returned `next_offset` as `offset` and keep the other filters. Stop at `null`.
+
+Save each platform and ad ID pair once. Preserve IDs as text. If you copy the results into a spreadsheet, write the returned strings as plain values to prevent formula execution. Some ads lack headlines. An ad can move out of a sample when newer records arrive.
+
+See the [public API guide](https://library.maestrogtm.com/agent-guide.md) for the search parameters.

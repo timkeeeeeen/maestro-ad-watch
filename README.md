@@ -18,9 +18,9 @@ Compare two samples of LinkedIn or Meta ads from the same company. Get the headl
 
 The comparison uses platform ad IDs. Two ads can share a creative. If an ID drops out of the newest 10 results, the advertiser may still be running that ad. Run length alone cannot tell you whether it brought in customers.
 
-## Schedule a weekly search
+## Test a keyword search
 
-[Use the Pipedream example](./examples/pipedream/) to collect the newest LinkedIn or Meta ads and check for new ad IDs in a spreadsheet.
+[Run the Pipedream SDK example locally](./examples/pipedream/) to inspect matching ads and page through results. Pipedream retired its hosted Workflows editor in December 2026.
 
 ## Run locally
 
