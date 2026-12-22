@@ -58,3 +58,7 @@ console.log(csv(compare(before, now).filter(row => row.status === 'added')));
 ```
 
 [Maestro](https://maestrogtm.com/) maintains the library. For research in an AI assistant, see [the MCP setup instructions](https://maestrogtm.com/b2b-ad-library/connect/).
+
+## Why did an ad disappear from my comparison?
+
+A limited sample can change even if the advertiser is still running the ad. Check that both searches used the same company name, platform, and sample size. If the result still looks wrong, share the public ad IDs and search settings in [Ad Watch Discussions](https://github.com/timkeeeeeen/maestro-ad-watch/discussions). Leave private campaign exports out of the thread.
