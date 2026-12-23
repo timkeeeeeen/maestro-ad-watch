@@ -33,6 +33,8 @@ This test uses the SDK for a live HTTPS request. The local script prints the res
 
 For a keyword search, replace `advertiser: 'HubSpot'` with `keyword: 'invoice'`. Choose `linkedin` or `meta`. For another page, pass the returned `next_offset` as `offset` and keep the other filters. Stop at `null`.
 
+The advertiser filter is case sensitive. Use the name as it appears on the ad, such as `HubSpot`. If `total_capped` is true, the total is a lower bound. Use `next_offset` to check for another page. The action stops if a response contains a different advertiser or ad ID.
+
 The action checks that each URL belongs to the returned ad ID and points you directly to its page on maestrogtm.com. Save each platform and ad ID pair once. Preserve IDs as text. If you copy the results into a spreadsheet, write the returned strings as plain values to prevent formula execution. Some ads lack headlines. An ad can move out of a sample when newer records arrive.
 
 See the [public API guide](https://library.maestrogtm.com/agent-guide.md) for the search parameters.
