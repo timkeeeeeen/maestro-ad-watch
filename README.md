@@ -20,6 +20,8 @@ Compare two samples of LinkedIn or Meta ads from the same company. Get the headl
 
 The comparison uses platform ad IDs. Two ads can share a creative. If an ID drops out of the newest 10 results, the advertiser may still be running that ad. Run length alone cannot tell you whether it brought in customers.
 
+[Check date coverage with SQLite](https://timkeeeeeen.github.io/maestro-ad-watch/examples/date-coverage/). Eight fictional observations show how to count distinct ads and report a median when some dates are missing.
+
 ## Search from a script or spreadsheet
 
 [Run the Pipedream SDK example locally](./examples/pipedream/) to inspect matching ads and page through results. Pipedream retired its hosted Workflows editor in December 2026.
