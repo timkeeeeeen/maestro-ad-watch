@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a workbook of LinkedIn or Meta ads for one or two advertisers. Compare headlines and formats, take notes and open the original ad records.">
+<meta name="robots" content="noindex">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<title>Ad Research Worksheet</title>
+<link rel="icon" href="icon-32.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="../" target="_blank" rel="noopener">Maestro</a><span>Ad Watch</span></header>
+<main>
+<div class="eyebrow">Campaign research</div>
+<h1>Ad Research Worksheet</h1>
+<p>Compare LinkedIn or Meta ads from one or two companies. Download a workbook with headlines, formats, and a link to each ad.</p>
+<p class="hint">Use public company names up to 160 characters long. Each search sends the names, platform, sample size, and sort order to the <a href="https://maestrogtm.com/b2b-ad-library/" target="_blank" rel="noopener">Maestro B2B Ad Library</a>. Your device builds the file.</p>
+<form id="query" autocomplete="off">
+<p class="hint" id="startup" role="status">Loading the worksheet. If the form stays disabled, reload the page.</p>
+<div class="pair">
+<label>Advertiser<input name="first" required value="HubSpot" autocomplete="off" spellcheck="false"></label>
+<label>Compare with <span>(optional)</span><input name="second" value="Salesforce" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="pair">
+<label>Platform<select name="platform"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
+<label>Ads per company<select name="limit"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+</div>
+<button type="submit" disabled>Preview ads</button>
+</form>
+<p class="hint">Use exact names from the <a href="https://maestrogtm.com/b2b-ad-library/advertisers/" target="_blank" rel="noopener">advertiser directory</a>. Clear the second name to research one company.</p>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="results" hidden>
+<div id="stats"></div>
+<button id="save" type="button">Download workbook (.xlsx)</button>
+<p class="hint" id="filehint">The Ads sheet has room for notes. The Formats sheet counts each format in your sample.</p>
+<p class="hint">Open the downloaded file in Excel. The worksheet leaves your open file unchanged.</p>
+<p class="hint">No download? <a id="fallback" href="./" target="_blank" rel="noopener noreferrer">Open these filters in your browser</a> and select <strong>Preview ads</strong> again. The link includes your search filters and may appear in browser history. The results may change.</p>
+<div id="examples"></div>
+</section>
+<section class="explain">
+<h2>How to read the sample</h2>
+<p>A plus sign means the library stopped counting at that number. Each row represents one ad ID. A company may run several versions of the same creative. The dates show when Maestro saw the ad. They don’t tell you how much the advertiser spent or which ad performed best.</p>
+
+</section>
+<footer><a target="_blank" rel="noopener" href="help.html">Get help</a> · <a target="_blank" rel="noopener" href="privacy.html">Privacy</a></footer>
+</main>
+<script type="module" src="pane-86b36fd158cb96e9.mjs"></script>
+</body></html>

@@ -24,6 +24,8 @@ The comparison uses platform ad IDs. Two ads can share a creative. If an ID drop
 
 ## Search from a script or spreadsheet
 
+[Compare two advertisers in Excel](https://timkeeeeeen.github.io/maestro-ad-watch/worksheet/help.html) using the browser worksheet. Download the workbook and check one advertiser’s format totals at a time.
+
 [Run the Pipedream SDK example locally](./examples/pipedream/) to inspect matching ads and page through results. Pipedream retired its hosted Workflows editor in December 2026.
 
 [Load a sample into Excel or Power BI](./examples/power-query/) with Power Query. Compare the links and IDs with the results in your browser.
