@@ -11,7 +11,9 @@
 <main>
 <div class="eyebrow">Campaign research</div>
 <h1>Ad research worksheet</h1>
-<p>Compare the latest ads from two companies. Get an editable workbook with headlines, formats and a link to each ad.</p>
+<p>Compare recent LinkedIn or Meta ads from one or two companies. Get an editable workbook with headlines, formats and a link to each ad.</p>
+<p class="hint">Use public company names. Each search sends the names, platform, sample size and sort order to the <a href="https://maestrogtm.com/b2b-ad-library/" target="_blank" rel="noopener">Maestro B2B Ad Library</a>. Your device builds the workbook.</p>
+<p class="hint" id="startup" role="status">Loading the worksheet. If the form stays disabled, reload the page.</p>
 <form id="query">
 <div class="pair">
 <label>Advertiser<input name="first" maxlength="180" required value="HubSpot" autocomplete="off" spellcheck="false"></label>
@@ -21,7 +23,7 @@
 <label>Platform<select name="platform"><option value="linkedin">LinkedIn</option><option value="meta">Meta</option></select></label>
 <label>Ads per company<select name="limit"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
 </div>
-<button type="submit">Preview ads</button>
+<button type="submit" disabled>Preview ads</button>
 </form>
 <p class="hint">Use exact names from the <a href="https://maestrogtm.com/b2b-ad-library/advertisers/" target="_blank" rel="noopener">advertiser directory</a>. Clear the second name to research one company.</p>
 <p id="notice" role="status" aria-live="polite"></p>
@@ -35,9 +37,8 @@
 <section class="explain">
 <h2>How to read the sample</h2>
 <p>Each row represents one ad ID. A company may run several versions of the same creative. The dates show when Maestro saw the ad. They don’t tell you how much the advertiser spent or which ad performed best.</p>
-<p>Search sends the names, platform and sample size to the <a href="https://maestrogtm.com/b2b-ad-library/" target="_blank" rel="noopener">Maestro B2B Ad Library</a>. The workbook is built on this device.</p>
 </section>
 <footer><a target="_blank" rel="noopener" href="../support.html">Get help</a> · <a target="_blank" rel="noopener" href="https://maestrogtm.com/privacy/">Privacy</a></footer>
 </main>
-<script type="module" src="page.mjs"></script>
+<script type="module" src="browser-224984cc9662c04e.mjs"></script>
 </body></html>
